@@ -6,11 +6,12 @@ Generates the sample application's baseline and startup profiles and measures co
 
 - Cold startup to the Quick Tools catalog, included in the startup profile.
 - Catalog scrolling in both directions, included only in the baseline profile.
+- The Bubble Level sheet, included only in the baseline profile.
 - The Measure and Play & Decide tabs, opening and closing the Unit converter, Decision Wheel and Bell sheets, included only in the baseline profile.
 - Universal tool search and the Paint Chips and App Icons widget links, included only in the baseline profile.
 - Settings and its Display page from the navigation drawer, included only in the baseline profile.
 - Cold-start benchmarks with compilation disabled and with the packaged profile required.
-- Catalog scrolling and workspace navigation frame timings with and without the packaged profile.
+- Catalog scrolling, workspace navigation and Bubble Level frame timings with and without the packaged profile.
 
 The generator and scrolling benchmark share `AppJourneys.kt`. The target package is the released `applicationId`, not the app's namespace. Select English, finish onboarding and any consent dialogs, and leave Quick Tools as the startup page with an empty search before running. Tests fail if that precondition is missing, rather than recording setup screens as the catalog journey. The tool journeys use workspace and card tags and close the sheet through its tagged button. Keep the same catalog, ad settings, animation settings and device configuration when comparing measurements.
 

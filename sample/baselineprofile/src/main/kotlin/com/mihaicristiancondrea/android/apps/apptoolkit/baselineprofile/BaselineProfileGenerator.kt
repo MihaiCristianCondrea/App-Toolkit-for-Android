@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.baselineprofile
 
 import androidx.benchmark.macro.junit4.BaselineProfileRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.mihaicristiancondrea.android.apps.apptoolkit.baselineprofile.constants.AppJourneyConstants
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -35,7 +36,7 @@ class BaselineProfileGenerator {
      */
     @Test
     fun startup() = rule.collect(
-        packageName = TARGET_PACKAGE,
+        packageName = AppJourneyConstants.TARGET_PACKAGE,
         maxIterations = 10,
         stableIterations = 3,
         outputFilePrefix = "startup",
@@ -52,7 +53,7 @@ class BaselineProfileGenerator {
      */
     @Test
     fun workspaceAndSearchJourneys() = rule.collect(
-        packageName = TARGET_PACKAGE,
+        packageName = AppJourneyConstants.TARGET_PACKAGE,
         maxIterations = 6,
         stableIterations = 2,
         outputFilePrefix = "workspaces",
@@ -61,15 +62,16 @@ class BaselineProfileGenerator {
         startActivityAndWait()
         awaitCatalog()
         scrollCatalog()
-        openTab(tabIndex = TAB_MEASURE, workspaceTag = WORKSPACE_MEASURE)
-        scrollWorkspace(workspaceTag = WORKSPACE_MEASURE, flings = 2)
-        openAndCloseTool(workspaceTag = WORKSPACE_MEASURE, toolId = TOOL_UNIT_CONVERTER)
-        openTab(tabIndex = TAB_PLAY, workspaceTag = WORKSPACE_PLAY)
-        scrollWorkspace(workspaceTag = WORKSPACE_PLAY, flings = 2)
-        openAndCloseTool(workspaceTag = WORKSPACE_PLAY, toolId = TOOL_DECISION_WHEEL)
-        openAndCloseTool(workspaceTag = WORKSPACE_PLAY, toolId = TOOL_BELL)
-        openTab(tabIndex = TAB_QUICK_TOOLS, workspaceTag = WORKSPACE_QUICK_TOOLS)
-        searchAndOpenTool(query = "unit", expectedToolId = TOOL_UNIT_CONVERTER)
+        openAndCloseTool(workspaceTag = AppJourneyConstants.WORKSPACE_QUICK_TOOLS, toolId = AppJourneyConstants.TOOL_BUBBLE_LEVEL)
+        openTab(tabIndex = AppJourneyConstants.TAB_MEASURE, workspaceTag = AppJourneyConstants.WORKSPACE_MEASURE)
+        scrollWorkspace(workspaceTag = AppJourneyConstants.WORKSPACE_MEASURE, flings = 2)
+        openAndCloseTool(workspaceTag = AppJourneyConstants.WORKSPACE_MEASURE, toolId = AppJourneyConstants.TOOL_UNIT_CONVERTER)
+        openTab(tabIndex = AppJourneyConstants.TAB_PLAY, workspaceTag = AppJourneyConstants.WORKSPACE_PLAY)
+        scrollWorkspace(workspaceTag = AppJourneyConstants.WORKSPACE_PLAY, flings = 2)
+        openAndCloseTool(workspaceTag = AppJourneyConstants.WORKSPACE_PLAY, toolId = AppJourneyConstants.TOOL_DECISION_WHEEL)
+        openAndCloseTool(workspaceTag = AppJourneyConstants.WORKSPACE_PLAY, toolId = AppJourneyConstants.TOOL_BELL)
+        openTab(tabIndex = AppJourneyConstants.TAB_QUICK_TOOLS, workspaceTag = AppJourneyConstants.WORKSPACE_QUICK_TOOLS)
+        searchAndOpenTool(query = "unit", expectedToolId = AppJourneyConstants.TOOL_UNIT_CONVERTER)
     }
 
     /**
@@ -78,7 +80,7 @@ class BaselineProfileGenerator {
      */
     @Test
     fun sheetsAndSettingsJourneys() = rule.collect(
-        packageName = TARGET_PACKAGE,
+        packageName = AppJourneyConstants.TARGET_PACKAGE,
         maxIterations = 6,
         stableIterations = 2,
         outputFilePrefix = "sheets",

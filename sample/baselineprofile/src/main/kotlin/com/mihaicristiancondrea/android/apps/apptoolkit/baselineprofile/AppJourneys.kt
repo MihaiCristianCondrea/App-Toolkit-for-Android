@@ -88,6 +88,19 @@ internal fun MacrobenchmarkScope.openTab(tabIndex: Int, workspaceTag: String) {
  * waits for its sheet to appear, and uses the sheet's close control.
  */
 internal fun MacrobenchmarkScope.openAndCloseTool(workspaceTag: String, toolId: String) {
+    openTool(workspaceTag = workspaceTag, toolId = toolId)
+    device.waitForIdle()
+    checkNotNull(device.findObject(CloseSheet)) { "The tool sheet close control disappeared." }.click()
+    check(device.wait(Until.gone(CloseSheet), AppJourneyConstants.UI_TIMEOUT_MS)) {
+        "The $toolId sheet did not close."
+    }
+}
+
+/**
+ * Opens the tool card identified by [toolId] within [workspaceTag], scrolling down if off screen,
+ * and waits for its sheet to appear.
+ */
+internal fun MacrobenchmarkScope.openTool(workspaceTag: String, toolId: String) {
     val cardSelector = By.res("tool_card_$toolId")
     var card = device.findObject(cardSelector)
     var scrolls = 0
@@ -99,11 +112,6 @@ internal fun MacrobenchmarkScope.openAndCloseTool(workspaceTag: String, toolId: 
     checkNotNull(card) { "No tool card found for $toolId in $workspaceTag." }.click()
     check(device.wait(Until.hasObject(CloseSheet), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "The $toolId sheet did not open."
-    }
-    device.waitForIdle()
-    checkNotNull(device.findObject(CloseSheet)) { "The tool sheet close control disappeared." }.click()
-    check(device.wait(Until.gone(CloseSheet), AppJourneyConstants.UI_TIMEOUT_MS)) {
-        "The $toolId sheet did not close."
     }
 }
 
