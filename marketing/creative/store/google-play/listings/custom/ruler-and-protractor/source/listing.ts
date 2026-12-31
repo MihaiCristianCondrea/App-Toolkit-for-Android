@@ -3,9 +3,10 @@
  * places, the shapes' places and the amber colours stay the default listing's.
  */
 export const screens: Record<string, [string, Record<string, unknown>]> = {
-  ruler: ["numbers", { activeSheet: "ruler" }],
+  /** Both scales in sync, so the centimetres and the inches say the same length. The line stays clear of the numbers on every device. */
+  ruler: ["numbers", { activeSheet: "ruler", rulerSynced: true, rulerMarker: 0.445 }],
   protractor: ["numbers", { activeSheet: "protractor", protractorAngle: 45 }],
-  calibrate: ["numbers", { activeSheet: "ruler", rulerAdvanced: true }],
+  calibrate: ["numbers", { activeSheet: "ruler", rulerAdvanced: true, rulerSynced: true, rulerEnd: 0.445 }],
   inches: ["numbers", { activeSheet: "unit_converter", converterCategory: "Length", converterFrom: "Inch", converterTo: "Centimetre", converterInput: "5" }],
   "right-angle": ["numbers", { activeSheet: "protractor", protractorAngle: 90 }],
   level: ["quick-tools", { activeToolId: "bubble_level" }],

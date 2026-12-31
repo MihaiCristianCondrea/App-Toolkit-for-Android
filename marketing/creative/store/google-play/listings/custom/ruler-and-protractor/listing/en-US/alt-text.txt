@@ -1,8 +1,8 @@
-phone-screenshots/1-ruler.png	Surface Ruler with a centimetre and an inch scale and a line at 76 mm
+phone-screenshots/1-ruler.png	Surface Ruler with a centimetre and an inch scale, both set to the same length
 phone-screenshots/2-protractor.png	Protractor set to 45 degrees, with its slider and presets
 phone-screenshots/3-calibrate.png	Surface Ruler in Advanced mode, with its units, measurement range and calibration slider
 phone-screenshots/4-measure.png	Measure with the ruler, protractor, unit converter, bill splitter and counter
-phone-screenshots/5-level.png	Bubble Level with its target and the roll and pitch below it
+phone-screenshots/5-level.png	Bubble Level with a tube for each direction, a vial for both and its units
 phone-screenshots/6-right-angle.png	Protractor set to 90 degrees, a right angle
 phone-screenshots/7-inches.png	Unit Converter turning 5 inches into 12.7 centimetres
 phone-screenshots/8-quick-tools.png	Quick Tools with a live compass, bubble level, flashlight and SOS

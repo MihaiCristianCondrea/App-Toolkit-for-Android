@@ -9,7 +9,7 @@
     { "id": "quick-tools", "lines": ["A useful little", "toolbox too"], "highlight": "toolbox", "icon": "grid_view",
       "alt": "Quick Tools with a live compass, bubble level, flashlight and SOS" },
     { "id": "level", "lines": ["Find your", "level"], "highlight": "level", "icon": "straighten",
-      "alt": "Bubble Level with its target and the roll and pitch below it" },
+      "alt": "Bubble Level with a tube for each direction, a vial for both and its units" },
     { "id": "flashlight", "lines": ["Dim or brighten", "the flashlight"], "highlight": "flashlight", "icon": "flashlight_on",
       "alt": "Flash Dimmer at level 3 of 5, with its brightness controls" },
     { "id": "compass", "lines": ["See which way", "is north"], "highlight": "north", "icon": "explore",

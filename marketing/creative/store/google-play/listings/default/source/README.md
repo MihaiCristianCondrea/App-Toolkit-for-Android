@@ -1,6 +1,6 @@
 # Default listing: source
 
-App Toolkit's default listing visuals redrawn December 24, 2026: 8 phone, 4 tablet, 4 foldable and 4 desktop screenshots, the feature graphic, the TV banner and the icon, all rendered with Remotion from the UI kit's real screens (`marketing/ui`). They replace the sourceless visuals of the retired `default-legacy` listing, which is no longer in the repository.
+App Toolkit's default listing visuals, redrawn December 31, 2026 from the kit's current screens: 8 phone, 4 tablet, 4 foldable and 4 desktop screenshots, the feature graphic, the TV banner and the icon, all rendered with Remotion from the UI kit's real screens (`marketing/ui`). They replace the sourceless visuals of the retired `default-legacy` listing, which is no longer in the repository.
 
 **Upload with the redesigned app, not before.** The screenshots and the text show the redesign as the UI kit draws it: Measure, Play & Decide, the Decision Wheel and Water Eject are not in the Compose app on Google Play yet. Play requires the listing to show the app people install, so these go up with the release that ships the redesign.
 

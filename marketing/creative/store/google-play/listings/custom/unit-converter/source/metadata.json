@@ -27,7 +27,7 @@
     },
     "../listing/en-US/graphics/phone-screenshots/2-ruler.png": {
       "title": "App Toolkit: Measure it on your screen",
-      "altText": "Surface Ruler with a centimetre and an inch scale and a line at 76 mm"
+      "altText": "Surface Ruler with a centimetre and an inch scale, both set to the same length"
     },
     "../listing/en-US/graphics/phone-screenshots/3-temperature.png": {
       "title": "App Toolkit: Celsius to Fahrenheit",

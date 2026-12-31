@@ -2,7 +2,7 @@ phone-screenshots/1-water-eject.png	Water Eject ready to play a 165 Hz tone, wit
 phone-screenshots/2-water-running.png	Water Eject running, with 20 seconds left in its cycle
 phone-screenshots/3-water-stop.png	Water Eject with 8 seconds left and the Stop cycle button
 phone-screenshots/4-quick-tools.png	Quick Tools with a live compass, bubble level, flashlight and SOS
-phone-screenshots/5-level.png	Bubble Level with its target and the roll and pitch below it
+phone-screenshots/5-level.png	Bubble Level with a tube for each direction, a vial for both and its units
 phone-screenshots/6-flashlight.png	Flash Dimmer at level 3 of 5, with its brightness controls
 phone-screenshots/7-compass.png	Compass showing a heading of 312 degrees, northwest
 phone-screenshots/8-measure.png	Measure with the ruler, protractor, unit converter, bill splitter and counter

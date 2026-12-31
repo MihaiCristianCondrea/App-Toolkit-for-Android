@@ -24,7 +24,7 @@
   "files": {
     "../listing/en-US/graphics/phone-screenshots/1-ruler.png": {
       "title": "App Toolkit: A ruler on your screen",
-      "altText": "Surface Ruler with a centimetre and an inch scale and a line at 76 mm"
+      "altText": "Surface Ruler with a centimetre and an inch scale, both set to the same length"
     },
     "../listing/en-US/graphics/phone-screenshots/2-protractor.png": {
       "title": "App Toolkit: Measure angles by touch",
@@ -40,7 +40,7 @@
     },
     "../listing/en-US/graphics/phone-screenshots/5-level.png": {
       "title": "App Toolkit: See if a shelf is level",
-      "altText": "Bubble Level with its target and the roll and pitch below it"
+      "altText": "Bubble Level with a tube for each direction, a vial for both and its units"
     },
     "../listing/en-US/graphics/phone-screenshots/6-right-angle.png": {
       "title": "App Toolkit: Set it to 90 degrees",

@@ -14,7 +14,8 @@ export const screens: Record<string, [string, Record<string, unknown>]> = {
   length: converter("Length", "Metre", "Centimetre", "1"),
   temperature: converter("Temperature", "Celsius", "Fahrenheit", "20"),
   mass: converter("Mass", "Pound", "Kilogram", "10"),
-  ruler: ["numbers", { activeSheet: "ruler" }],
+  /** Both scales in sync, so the centimetres and the inches say the same length. The line stays clear of the numbers on every device. */
+  ruler: ["numbers", { activeSheet: "ruler", rulerSynced: true, rulerMarker: 0.445 }],
   protractor: ["numbers", { activeSheet: "protractor", protractorAngle: 45 }],
   miles: converter("Length", "Mile", "Kilometre", "5"),
 };

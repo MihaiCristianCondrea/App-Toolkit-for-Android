@@ -1,7 +1,7 @@
 {
   "screenshots": [
     { "id": "ruler", "lines": ["A ruler on", "your screen"], "highlight": "ruler", "icon": "straighten",
-      "alt": "Surface Ruler with a centimetre and an inch scale and a line at 76 mm" },
+      "alt": "Surface Ruler with a centimetre and an inch scale, both set to the same length" },
     { "id": "protractor", "lines": ["Measure angles", "by touch"], "highlight": "angles", "icon": "architecture",
       "alt": "Protractor set to 45 degrees, with its slider and presets" },
     { "id": "calibrate", "lines": ["Match it to", "a real ruler"], "highlight": "real ruler", "icon": "tune",
@@ -9,7 +9,7 @@
     { "id": "measure", "lines": ["More tools", "to measure with"], "highlight": "More tools", "icon": "grid_view",
       "alt": "Measure with the ruler, protractor, unit converter, bill splitter and counter" },
     { "id": "level", "lines": ["See if a shelf", "is level"], "highlight": "level", "icon": "straighten",
-      "alt": "Bubble Level with its target and the roll and pitch below it" },
+      "alt": "Bubble Level with a tube for each direction, a vial for both and its units" },
     { "id": "right-angle", "lines": ["Set it to", "90 degrees"], "highlight": "90 degrees", "icon": "square_foot",
       "alt": "Protractor set to 90 degrees, a right angle" },
     { "id": "inches", "lines": ["Turn inches", "into centimetres"], "highlight": "centimetres", "icon": "swap_vert",

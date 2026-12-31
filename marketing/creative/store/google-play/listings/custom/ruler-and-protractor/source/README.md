@@ -20,6 +20,7 @@ The icon and the TV banner are the default listing's: upload them from `default/
 
 ## Decisions
 
+- The ruler is drawn with "Sync cm and in" on, so the two readings are the same length. Apart, they look like a wrong conversion.
 - The ruler is on your screen and only as long as it, and every picture shows it that way. No text calls it accurate or professional, because the scale depends on the screen until someone calibrates it.
 - The protractor is set by touch. No text or keyword mentions a camera, augmented reality or a plumb line, and none asks for an angle meter or an inclinometer.
 - Bubble Level is the tool for tilt. It is on one picture, so people who search for an angle tool see both.

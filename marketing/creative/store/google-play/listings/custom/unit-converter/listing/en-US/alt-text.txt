@@ -1,5 +1,5 @@
 phone-screenshots/1-length.png	Unit Converter turning 1 metre into 100 centimetres
-phone-screenshots/2-ruler.png	Surface Ruler with a centimetre and an inch scale and a line at 76 mm
+phone-screenshots/2-ruler.png	Surface Ruler with a centimetre and an inch scale, both set to the same length
 phone-screenshots/3-temperature.png	Unit Converter turning 20 degrees Celsius into 68 degrees Fahrenheit
 phone-screenshots/4-measure.png	Measure with the ruler, protractor, unit converter, bill splitter and counter
 phone-screenshots/5-mass.png	Unit Converter turning 10 pounds into 4.5359237 kilograms

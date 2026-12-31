@@ -3,7 +3,7 @@
     { "id": "length", "lines": ["Convert units", "both ways"], "highlight": "Convert units", "icon": "swap_vert",
       "alt": "Unit Converter turning 1 metre into 100 centimetres" },
     { "id": "ruler", "lines": ["Measure it on", "your screen"], "highlight": "Measure", "icon": "straighten",
-      "alt": "Surface Ruler with a centimetre and an inch scale and a line at 76 mm" },
+      "alt": "Surface Ruler with a centimetre and an inch scale, both set to the same length" },
     { "id": "temperature", "lines": ["Celsius to", "Fahrenheit"], "highlight": "Fahrenheit", "icon": "device_thermostat",
       "alt": "Unit Converter turning 20 degrees Celsius into 68 degrees Fahrenheit" },
     { "id": "measure", "lines": ["More", "everyday tools"], "highlight": "everyday tools", "icon": "grid_view",
