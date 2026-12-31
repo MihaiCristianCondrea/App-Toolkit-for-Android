@@ -121,6 +121,9 @@ try {
     }
     checks++;
     assert.deepEqual(await page.locator('.tk-level input').evaluateAll(inputs => inputs.map(input => input.type)), Array(4).fill('radio'));
+    // The units are one row of connected buttons.
+    assert.equal(new Set(await page.locator('.tk-level .tk-group label').evaluateAll(units => units.map(unit => { const box = unit.getBoundingClientRect(); return `${box.top} ${box.height}`; }))).size, 1);
+    assert.equal(await page.locator('.tk-level .tk-group label').first().evaluate(unit => unit.offsetHeight), 40);
     assert.match(await page.locator('.tk-level__glasses mask image').getAttribute('href'), /16-sided-cookie\.svg$/);
     await show({levelRoll: 6, levelPitch: 0, levelStanding: true});
     assert.deepEqual(await readings(), ['6.0°', '0.0°']);

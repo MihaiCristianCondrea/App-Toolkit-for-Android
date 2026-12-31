@@ -1116,8 +1116,8 @@ mnw-android-screen,
 .nf-text h2 { margin: 0; font: 500 28px/36px var(--md-ref-typeface-brand); color: var(--md-sys-color-primary); }
 .nf-text p { margin: 4px 0 0; font: 400 16px/24px var(--md-ref-typeface-plain); color: var(--md-sys-color-on-surface-variant); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
 /* SuggestionsSection.kt and TitledNativeAd.kt: groups of a page, each with its title. */
-.tk-group { display: flex; flex-direction: column; gap: 8px; }
-.tk-group__title { margin: 0; padding-inline: 4px; font: 500 14px/20px var(--md-ref-typeface-plain); color: var(--md-sys-color-on-surface-variant); }
+.tk-section { display: flex; flex-direction: column; gap: 8px; }
+.tk-section__title { margin: 0; padding-inline: 4px; font: 500 14px/20px var(--md-ref-typeface-plain); color: var(--md-sys-color-on-surface-variant); }
 .tk-suggestions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; border-radius: 24px; overflow: hidden; }
 .tk-suggestions button { min-height: 56px; padding: 8px 12px; border: 0; border-radius: 8px; display: flex; align-items: center; gap: 12px; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); font: 500 14px/20px var(--md-ref-typeface-plain); text-align: start; cursor: pointer; }
 .tk-suggestions button > span { min-width: 0; overflow-wrap: anywhere; }

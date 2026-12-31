@@ -62,8 +62,8 @@ export const nothingFound = ({ query, ids, open, ad = false, still = false }) =>
         <h2>Nothing found</h2>
         <p>No tool matches “${query}”</p>
       </div>
-      <section class="tk-group" aria-label="Try one of these" ${entrance(2)}>
-        <h3 class="tk-group__title">Try one of these</h3>
+      <section class="tk-section" aria-label="Try one of these" ${entrance(2)}>
+        <h3 class="tk-section__title">Try one of these</h3>
         <div class="tk-suggestions">
           ${suggestions(query, ids).map(({ id, title, shape, icon, palette }) => html`
             <button type="button" data-tool=${id} @click=${open ? () => open(id) : nothing}>

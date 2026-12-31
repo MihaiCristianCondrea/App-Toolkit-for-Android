@@ -25,8 +25,8 @@ export const nativeAdPreview = () => html`
 export const sponsoredGroup = ({order = 0} = {}) => {
   const {name, description, icon} = MORE_APPS.find((app) => !app.installed);
   return html`
-    <aside class="tk-group" aria-label="Sponsored content" data-native-ad ${entrance(order)}>
-      <div class="tk-group__title tk-sponsored__title">Sponsored content<md-icon class="tk-sponsored__choices" aria-hidden="true">play_arrow</md-icon></div>
+    <aside class="tk-section" aria-label="Sponsored content" data-native-ad ${entrance(order)}>
+      <div class="tk-section__title tk-sponsored__title">Sponsored content<md-icon class="tk-sponsored__choices" aria-hidden="true">play_arrow</md-icon></div>
       <div class="tk-sponsored">
         <img src=${asset(icon)} alt="">
         <div class="tk-sponsored__text"><strong>${name}</strong><span>${description}</span></div>
