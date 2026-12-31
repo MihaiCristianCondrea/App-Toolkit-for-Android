@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReusableContentHost
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,14 +36,19 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -141,6 +147,35 @@ class AnimateVisibilityTest {
         setContent { RedBox(Modifier.animateVisibility(style = EntranceStyle.None)) }
 
         assertTrue("Hidden on its first frame: ${shown()}", shown() > 0.98f)
+    }
+
+    @Test
+    fun `an animation of the app's own draws the entrance`() {
+        val fromTheRight = EntranceAnimation { progress, _ ->
+            alpha = 1f
+            translationX = (1f - progress) * size.width
+        }
+        setContent { RedBox(Modifier.animateVisibility(style = fromTheRight)) }
+        assertTrue("Did not start beside its place: ${shown()}", shown() < 0.02f)
+
+        compose.mainClock.advanceTimeBy(2_000)
+        assertTrue("Not in its place once settled: ${shown()}", shown() > 0.98f)
+    }
+
+    @Test
+    fun `an animation of the app's own is told the layout direction`() {
+        var direction: LayoutDirection? = null
+        setContent {
+            CompositionLocalProvider(
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalEntranceStyle provides EntranceAnimation { _, layoutDirection -> direction = layoutDirection },
+            ) {
+                RedBox(Modifier.animateVisibility())
+            }
+        }
+        shown()
+
+        assertEquals(LayoutDirection.Rtl, direction)
     }
 
     @Test

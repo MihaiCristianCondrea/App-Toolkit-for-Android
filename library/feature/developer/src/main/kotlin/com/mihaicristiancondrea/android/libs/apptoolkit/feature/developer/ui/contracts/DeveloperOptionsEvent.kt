@@ -18,8 +18,8 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.contracts
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.MotionTempo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.TabTransitionStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.AccessoryMode
@@ -70,8 +70,8 @@ sealed interface DeveloperOptionsEvent {
     /** Persists an [AnimationSpeed] override. */
     data class SetAnimationSpeed(val value: AnimationSpeed) : DeveloperOptionsEvent
 
-    /** Persists an [EntranceStyle] override. */
-    data class SetEntranceStyle(val value: EntranceStyle) : DeveloperOptionsEvent
+    /** Persists an [EntranceAnimation] override; the app's own one removes it. */
+    data class SetEntranceStyle(val value: EntranceAnimation) : DeveloperOptionsEvent
 
     /** Persists a [MotionTempo] override. */
     data class SetMotionTempo(val value: MotionTempo) : DeveloperOptionsEvent

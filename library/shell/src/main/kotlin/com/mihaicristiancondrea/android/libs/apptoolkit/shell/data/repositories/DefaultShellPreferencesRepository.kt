@@ -21,7 +21,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.excepti
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.MotionTempo
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.TabTransitionStyle
@@ -117,7 +117,7 @@ internal class DefaultShellPreferencesRepository(
         dataSource.saveNavigationTint(value = value)
     }
 
-    override suspend fun setEntranceStyle(value: EntranceStyle): Unit = storageCall {
+    override suspend fun setEntranceStyle(value: EntranceAnimation): Unit = storageCall {
         dataSource.saveEntranceStyle(value = value)
     }
 

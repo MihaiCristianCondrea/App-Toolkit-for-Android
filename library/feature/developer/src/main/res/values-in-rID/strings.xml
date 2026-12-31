@@ -32,6 +32,7 @@
     <string name="shell_entrance_scale">Pudar dan membesar</string>
     <string name="shell_entrance_fade">Pudar</string>
     <string name="shell_entrance_none">Tidak ada</string>
+    <string name="shell_entrance_custom">Milik aplikasi</string>
     <string name="shell_dev_motion_tempo">Tempo gerakan</string>
     <string name="shell_tempo_calm">Tenang</string>
     <string name="shell_tempo_standard">Standar</string>

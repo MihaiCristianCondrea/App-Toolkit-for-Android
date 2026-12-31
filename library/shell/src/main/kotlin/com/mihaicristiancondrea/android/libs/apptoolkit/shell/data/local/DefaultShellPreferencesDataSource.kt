@@ -24,6 +24,7 @@ import androidx.datastore.preferences.core.edit
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.MotionTempo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
@@ -103,8 +104,14 @@ internal class DefaultShellPreferencesDataSource(
     override suspend fun saveNavigationTint(value: NavigationTint) =
         choose(key = ShellPreferenceKeys.navigationTint, value = value.name)
 
-    override suspend fun saveEntranceStyle(value: EntranceStyle) =
-        choose(key = ShellPreferenceKeys.entranceStyle, value = value.name)
+    /** An animation of the app's own has no name to save. It is the app's default, so its choice is to save none. */
+    override suspend fun saveEntranceStyle(value: EntranceAnimation) {
+        if (value is EntranceStyle) {
+            choose(key = ShellPreferenceKeys.entranceStyle, value = value.name)
+        } else {
+            dataStore.edit { preferences -> preferences.remove(ShellPreferenceKeys.entranceStyle) }
+        }
+    }
 
     override suspend fun saveMotionTempo(value: MotionTempo) =
         choose(key = ShellPreferenceKeys.motionTempo, value = value.name)
@@ -136,7 +143,7 @@ internal class DefaultShellPreferencesDataSource(
         navigationBarStyle = enum(key = ShellPreferenceKeys.navigationBarStyle, default = defaults.navigationBarStyle),
         navigationTint = enum(key = ShellPreferenceKeys.navigationTint, default = defaults.navigationTint),
         hideTopBarOnScroll = this[ShellPreferenceKeys.hideTopBarOnScroll] ?: defaults.hideTopBarOnScroll,
-        entranceStyle = enum(key = ShellPreferenceKeys.entranceStyle, default = defaults.entranceStyle),
+        entranceStyle = EntranceStyle.entries.find { it.name == this[ShellPreferenceKeys.entranceStyle] } ?: defaults.entranceStyle,
         motionTempo = enum(key = ShellPreferenceKeys.motionTempo, default = defaults.motionTempo),
         entranceReplay = enum(key = ShellPreferenceKeys.entranceReplay, default = defaults.entranceReplay),
     )
@@ -146,16 +153,18 @@ internal class DefaultShellPreferencesDataSource(
         default: E,
     ): E = this[key]?.let { name -> enumValues<E>().firstOrNull { it.name == name } } ?: default
 
-    /** One setting's key, and how to extract and encode it from [ShellSettings]. */
+    /** One setting's key, and how to extract and encode it from [ShellSettings]. A value without an encoding is saved as none. */
     private class Stored<T, S : Any>(
         val key: Preferences.Key<S>,
         val of: (ShellSettings) -> T,
-        val encode: (T) -> S,
+        val encode: (T) -> S?,
     ) {
         /** Saves the setting if [next] changed it. */
         fun write(preferences: MutablePreferences, current: ShellSettings, next: ShellSettings) {
             val value = of(next)
-            if (value != of(current)) preferences[key] = encode(value)
+            if (value == of(current)) return
+            val encoded = encode(value)
+            if (encoded == null) forget(preferences) else preferences[key] = encoded
         }
 
         fun forget(preferences: MutablePreferences) {
@@ -182,7 +191,7 @@ internal class DefaultShellPreferencesDataSource(
                 enum(ShellPreferenceKeys.navigationBarStyle) { it.navigationBarStyle },
                 enum(ShellPreferenceKeys.navigationTint) { it.navigationTint },
                 flag(ShellPreferenceKeys.hideTopBarOnScroll) { it.hideTopBarOnScroll },
-                enum(ShellPreferenceKeys.entranceStyle) { it.entranceStyle },
+                Stored(key = ShellPreferenceKeys.entranceStyle, of = { it.entranceStyle }) { (it as? EntranceStyle)?.name },
                 enum(ShellPreferenceKeys.motionTempo) { it.motionTempo },
                 enum(ShellPreferenceKeys.entranceReplay) { it.entranceReplay },
             )

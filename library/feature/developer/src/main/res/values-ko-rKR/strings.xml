@@ -32,6 +32,7 @@
     <string name="shell_entrance_scale">페이드 및 확대</string>
     <string name="shell_entrance_fade">페이드</string>
     <string name="shell_entrance_none">없음</string>
+    <string name="shell_entrance_custom">앱 자체 애니메이션</string>
     <string name="shell_dev_motion_tempo">움직임 속도감</string>
     <string name="shell_tempo_calm">여유롭게</string>
     <string name="shell_tempo_standard">표준</string>

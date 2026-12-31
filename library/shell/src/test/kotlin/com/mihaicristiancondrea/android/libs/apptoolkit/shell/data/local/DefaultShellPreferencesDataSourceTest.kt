@@ -21,6 +21,8 @@ import androidx.datastore.core.CorruptionException
 import androidx.datastore.preferences.core.edit
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.TabTransitionStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.constants.ShellDataStoreNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.constants.ShellPreferenceKeys
@@ -101,6 +103,28 @@ class DefaultShellPreferencesDataSourceTest {
 
         assertEquals(BackEdgeStyle.FollowFinger, resolved.backEdgeStyle)
         assertEquals(TabTransitionStyle.Directional, resolved.tabTransition)
+    }
+
+    @Test
+    fun `the app's own entrance is its default, and picking it again forgets another choice`() = runTest {
+        val own = EntranceAnimation { progress, _ -> rotationZ = (1f - progress) * 8f }
+        val defaults = appDefaults.copy(entranceStyle = own)
+        val store = FakePreferencesDataStore()
+        val dataSource = DefaultShellPreferencesDataSource(dataStore = store)
+        assertSame(own, dataSource.settings(defaults = defaults).first().entranceStyle)
+
+        dataSource.saveEntranceStyle(value = EntranceStyle.Fade)
+        assertSame(EntranceStyle.Fade, dataSource.settings(defaults = defaults).first().entranceStyle)
+
+        dataSource.saveEntranceStyle(value = own)
+        assertNull(store.data.first()[ShellPreferenceKeys.entranceStyle])
+        assertSame(own, dataSource.settings(defaults = defaults).first().entranceStyle)
+
+        dataSource.update(defaults = defaults) { it.copy(entranceStyle = EntranceStyle.Scale) }
+        assertSame(EntranceStyle.Scale, dataSource.settings(defaults = defaults).first().entranceStyle)
+
+        dataSource.update(defaults = defaults) { it.copy(entranceStyle = own) }
+        assertNull(store.data.first()[ShellPreferenceKeys.entranceStyle])
     }
 
     @Test

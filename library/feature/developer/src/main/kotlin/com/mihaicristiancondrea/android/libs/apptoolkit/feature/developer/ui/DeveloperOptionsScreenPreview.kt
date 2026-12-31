@@ -55,6 +55,7 @@ private fun DeveloperOptionsScreenContentPreview() {
                 layoutReachesWideNavigation = false,
                 hasContentWidthLimit = false,
             ).toShellCapabilitiesUiModel(),
+            ownEntrance = null,
             liveState = persistentListOf(
                 DeveloperStateLine(title = "Window", summary = "Phone"),
             ),

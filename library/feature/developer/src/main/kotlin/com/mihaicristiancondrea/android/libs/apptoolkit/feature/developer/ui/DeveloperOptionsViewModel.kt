@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.isRetryable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
@@ -45,7 +46,10 @@ class DeveloperOptionsViewModel(
     private val preferences: ShellPreferencesRepository,
     telemetryRepository: TelemetryRepository,
 ) : LoggedScreenViewModel<DeveloperOptionsUiState, DeveloperOptionsEvent>(
-    initialState = DeveloperOptionsUiState(settings = preferences.lastKnown ?: preferences.defaults),
+    initialState = DeveloperOptionsUiState(
+        settings = preferences.lastKnown ?: preferences.defaults,
+        ownEntrance = preferences.defaults.entranceStyle.takeUnless { it is EntranceStyle },
+    ),
     telemetryRepository = telemetryRepository,
     screenName = DEVELOPER_OPTIONS_SCREEN.name,
     viewModelName = "DeveloperOptionsViewModel",

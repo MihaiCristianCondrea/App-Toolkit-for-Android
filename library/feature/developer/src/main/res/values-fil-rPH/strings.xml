@@ -32,6 +32,7 @@
     <string name="shell_entrance_scale">Fade at paglaki</string>
     <string name="shell_entrance_fade">Fade</string>
     <string name="shell_entrance_none">Wala</string>
+    <string name="shell_entrance_custom">Sariling animation ng app</string>
     <string name="shell_dev_motion_tempo">Bilis ng galaw</string>
     <string name="shell_tempo_calm">Mahinahon</string>
     <string name="shell_tempo_standard">Karaniwan</string>

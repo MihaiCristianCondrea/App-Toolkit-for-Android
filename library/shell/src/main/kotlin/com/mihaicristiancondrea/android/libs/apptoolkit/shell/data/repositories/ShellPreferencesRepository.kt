@@ -19,8 +19,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories
 
 import android.content.Context
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.MotionTempo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.TabTransitionStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.local.DefaultShellPreferencesDataSource
@@ -76,7 +76,7 @@ interface ShellPreferencesRepository {
     suspend fun setStartOverride(value: Int) = update { it.copy(startOverride = value) }
     suspend fun setNavigationBarStyle(value: NavigationBarStyle) = update { it.copy(navigationBarStyle = value) }
     suspend fun setNavigationTint(value: NavigationTint) = update { it.copy(navigationTint = value) }
-    suspend fun setEntranceStyle(value: EntranceStyle) = update { it.copy(entranceStyle = value) }
+    suspend fun setEntranceStyle(value: EntranceAnimation) = update { it.copy(entranceStyle = value) }
     suspend fun setMotionTempo(value: MotionTempo) = update { it.copy(motionTempo = value) }
     suspend fun setEntranceReplay(value: EntranceReplay) = update { it.copy(entranceReplay = value) }
 

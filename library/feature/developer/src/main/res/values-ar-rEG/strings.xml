@@ -32,6 +32,7 @@
     <string name="shell_entrance_scale">تلاشٍ وتكبير</string>
     <string name="shell_entrance_fade">تلاشٍ</string>
     <string name="shell_entrance_none">بلا</string>
+    <string name="shell_entrance_custom">الخاصة بالتطبيق</string>
     <string name="shell_dev_motion_tempo">إيقاع الحركة</string>
     <string name="shell_tempo_calm">هادئ</string>
     <string name="shell_tempo_standard">قياسي</string>

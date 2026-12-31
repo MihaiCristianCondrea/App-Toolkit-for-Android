@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.MotionTempo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.R
@@ -139,12 +140,13 @@ private fun startLabelOf(graph: ShellGraph, key: NavKey): String {
 }
 
 @Composable
-internal fun entranceStyleLabel(value: EntranceStyle): String = stringResource(
+internal fun entranceStyleLabel(value: EntranceAnimation): String = stringResource(
     id = when (value) {
         EntranceStyle.Slide -> R.string.shell_entrance_slide
         EntranceStyle.Scale -> R.string.shell_entrance_scale
         EntranceStyle.Fade -> R.string.shell_entrance_fade
         EntranceStyle.None -> R.string.shell_entrance_none
+        else -> R.string.shell_entrance_custom
     },
 )
 

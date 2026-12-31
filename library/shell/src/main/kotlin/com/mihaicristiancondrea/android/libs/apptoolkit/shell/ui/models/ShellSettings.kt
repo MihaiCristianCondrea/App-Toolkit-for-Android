@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models
 
 import androidx.compose.runtime.Immutable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.MotionTempo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
@@ -53,8 +54,11 @@ data class ShellSettings(
      * the status bar too, so content scrolls on beneath it.
      */
     val hideTopBarOnScroll: Boolean = false,
-    /** How elements with `animateVisibility` enter: the style every screen's cascade follows. */
-    val entranceStyle: EntranceStyle = EntranceStyle.Slide,
+    /**
+     * How elements with `animateVisibility` enter: the style every screen's cascade follows, one of
+     * the Toolkit's or the app's own.
+     */
+    val entranceStyle: EntranceAnimation = EntranceStyle.Slide,
     /** How quickly everything moves: the springs of the theme's motion scheme. */
     val motionTempo: MotionTempo = MotionTempo.Calm,
     /**

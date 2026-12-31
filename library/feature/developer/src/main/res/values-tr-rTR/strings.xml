@@ -32,6 +32,7 @@
     <string name="shell_entrance_scale">Belirme ve büyüme</string>
     <string name="shell_entrance_fade">Belirme</string>
     <string name="shell_entrance_none">Yok</string>
+    <string name="shell_entrance_custom">Uygulamanın kendi animasyonu</string>
     <string name="shell_dev_motion_tempo">Hareket temposu</string>
     <string name="shell_tempo_calm">Sakin</string>
     <string name="shell_tempo_standard">Standart</string>

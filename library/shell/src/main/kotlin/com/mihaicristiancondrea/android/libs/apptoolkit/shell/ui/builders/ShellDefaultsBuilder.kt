@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.builders
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.MotionTempo
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.TabTransitionStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.dsl.AppToolkitDefaultsDsl
@@ -43,7 +43,7 @@ class ShellDefaultsBuilder internal constructor(private val from: ShellSettings)
     var limitContentWidth: Boolean = from.limitContentWidth
     var navigationBarStyle: NavigationBarStyle = from.navigationBarStyle
     var navigationTint: NavigationTint = from.navigationTint
-    var entranceStyle: EntranceStyle = from.entranceStyle
+    var entranceStyle: EntranceAnimation = from.entranceStyle
     var motionTempo: MotionTempo = from.motionTempo
     var entranceReplay: EntranceReplay = from.entranceReplay
 

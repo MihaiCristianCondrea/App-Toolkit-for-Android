@@ -32,6 +32,7 @@
     <string name="shell_entrance_scale">淡入並放大</string>
     <string name="shell_entrance_fade">淡入</string>
     <string name="shell_entrance_none">無</string>
+    <string name="shell_entrance_custom">應用程式自訂</string>
     <string name="shell_dev_motion_tempo">動態節奏</string>
     <string name="shell_tempo_calm">從容</string>
     <string name="shell_tempo_standard">標準</string>

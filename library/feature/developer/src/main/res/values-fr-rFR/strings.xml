@@ -32,6 +32,7 @@
     <string name="shell_entrance_scale">Fondu et agrandissement</string>
     <string name="shell_entrance_fade">Fondu</string>
     <string name="shell_entrance_none">Aucune</string>
+    <string name="shell_entrance_custom">Celle de l\'application</string>
     <string name="shell_dev_motion_tempo">Rythme des animations</string>
     <string name="shell_tempo_calm">Posé</string>
     <string name="shell_tempo_standard">Standard</string>

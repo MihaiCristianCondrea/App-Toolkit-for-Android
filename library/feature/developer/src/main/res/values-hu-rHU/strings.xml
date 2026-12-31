@@ -32,6 +32,7 @@
     <string name="shell_entrance_scale">Áttűnés és nagyítás</string>
     <string name="shell_entrance_fade">Áttűnés</string>
     <string name="shell_entrance_none">Nincs</string>
+    <string name="shell_entrance_custom">Az alkalmazás sajátja</string>
     <string name="shell_dev_motion_tempo">Mozgás tempója</string>
     <string name="shell_tempo_calm">Nyugodt</string>
     <string name="shell_tempo_standard">Normál</string>

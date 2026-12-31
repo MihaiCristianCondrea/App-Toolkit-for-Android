@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.states
 
 import androidx.compose.runtime.Immutable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSettings
 
 /**
@@ -25,8 +26,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSet
  *
  * @property settings Current shell settings read from the host repository, starting from its last
  * known snapshot or declared defaults.
+ * @property ownEntrance The entrance animation the app draws itself, offered beside the Toolkit's, or
+ * null when its default is one of those.
  */
 @Immutable
 data class DeveloperOptionsUiState(
     val settings: ShellSettings = ShellSettings(),
+    val ownEntrance: EntranceAnimation? = null,
 )

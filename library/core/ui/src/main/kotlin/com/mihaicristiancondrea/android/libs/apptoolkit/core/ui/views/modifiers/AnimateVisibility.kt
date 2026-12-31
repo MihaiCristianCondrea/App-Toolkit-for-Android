@@ -40,15 +40,14 @@ import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.LayoutDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.isSystemAnimationDisabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalInsideEntrance
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenEntrance
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.EntranceConstants.SCALE_INITIAL_SCALE
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.EntranceConstants.SLIDE_INITIAL_SCALE
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.EntrancePlaybackConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.ScreenEntrance
@@ -92,14 +91,15 @@ import kotlin.time.Duration.Companion.milliseconds
  * scrolling an item back within the visit does not play it again.
  *
  * @param index The element's position in its list, which orders it within the cascade.
- * @param style How it enters; by default the app's [LocalEntranceStyle].
+ * @param style How it enters, an [EntranceStyle] or an animation of your own; by default the app's
+ * [LocalEntranceStyle].
  * @param staggerDelay Delay added per position in the cascade, in milliseconds.
  * @param maxStaggeredItems Positions past this one wait no longer than it does.
  */
 @Composable
 fun Modifier.animateVisibility(
     index: Int? = null,
-    style: EntranceStyle = LocalEntranceStyle.current,
+    style: EntranceAnimation = LocalEntranceStyle.current,
     staggerDelay: Int = 50,
     maxStaggeredItems: Int = 16,
 ): Modifier {
@@ -156,7 +156,7 @@ fun Modifier.componentEntrance(): Modifier {
 @Composable
 fun Modifier.animateVisibility(
     visible: Boolean,
-    style: EntranceStyle = LocalEntranceStyle.current,
+    style: EntranceAnimation = LocalEntranceStyle.current,
 ): Modifier {
     val context = LocalContext.current
     val still: Boolean = style == EntranceStyle.None || remember { context.isSystemAnimationDisabled() }
@@ -185,7 +185,7 @@ private data class EntranceElement(
     val startHidden: Boolean,
     val cascade: CascadePosition?,
     val screen: ScreenEntrance?,
-    val style: EntranceStyle,
+    val style: EntranceAnimation,
     val spatialSpec: FiniteAnimationSpec<Float>,
     val effectsSpec: FiniteAnimationSpec<Float>,
     val scrollSpatialSpec: FiniteAnimationSpec<Float>,
@@ -216,7 +216,7 @@ private class EntranceNode(
     startHidden: Boolean,
     private val cascade: CascadePosition?,
     private val screen: ScreenEntrance?,
-    private var style: EntranceStyle,
+    private var style: EntranceAnimation,
     private var spatialSpec: FiniteAnimationSpec<Float>,
     private var effectsSpec: FiniteAnimationSpec<Float>,
     private val scrollSpatialSpec: FiniteAnimationSpec<Float>,
@@ -235,7 +235,7 @@ private class EntranceNode(
 
     fun update(
         visible: Boolean,
-        style: EntranceStyle,
+        style: EntranceAnimation,
         spatialSpec: FiniteAnimationSpec<Float>,
         effectsSpec: FiniteAnimationSpec<Float>,
     ) {
@@ -263,13 +263,13 @@ private class EntranceNode(
     override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
         val placeable = measurable.measure(constraints)
         val lookingAhead = isLookingAhead
-        val distance = 32.dp.toPx()
+        val direction = layoutDirection
         return layout(placeable.width, placeable.height) {
             if (awaitingPlacement && !lookingAhead) {
                 awaitingPlacement = false
                 enter()
             }
-            placeable.placeWithLayer(0, 0) { draw(distance) }
+            placeable.placeWithLayer(0, 0) { draw(direction) }
         }
     }
 
@@ -314,22 +314,9 @@ private class EntranceNode(
         coroutineScope.launch { spatial.animateTo(target, spatialSpec) }
     }
 
-    private fun GraphicsLayerScope.draw(distance: Float) {
+    private fun GraphicsLayerScope.draw(layoutDirection: LayoutDirection) {
         if (inPlace) return
         alpha = effects.value.coerceIn(0f, 1f)
-        when (style) {
-            EntranceStyle.Slide -> {
-                translationY = (1f - spatial.value) * distance
-                val scale = SLIDE_INITIAL_SCALE + (1f - SLIDE_INITIAL_SCALE) * spatial.value
-                scaleX = scale
-                scaleY = scale
-            }
-            EntranceStyle.Scale -> {
-                val scale = SCALE_INITIAL_SCALE + (1f - SCALE_INITIAL_SCALE) * spatial.value
-                scaleX = scale
-                scaleY = scale
-            }
-            EntranceStyle.Fade, EntranceStyle.None -> Unit
-        }
+        with(style) { animate(progress = spatial.value, layoutDirection = layoutDirection) }
     }
 }

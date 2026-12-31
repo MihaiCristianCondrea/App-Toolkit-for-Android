@@ -32,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.isRetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItem
@@ -126,6 +127,7 @@ fun DeveloperOptionsScreen() {
             settings = state.settings,
             graph = graph,
             capabilities = capabilities,
+            ownEntrance = state.ownEntrance,
             liveState = liveState,
             contentPadding = contentPadding(extra = PaddingValues(bottom = MaterialTheme.spacing.large)),
             onReset = { viewModel.onEvent(event = DeveloperOptionsEvent.Reset) },
@@ -139,6 +141,7 @@ internal fun DeveloperOptionsScreenContent(
     settings: ShellSettings,
     graph: ShellGraph,
     capabilities: ShellCapabilitiesUiModel,
+    ownEntrance: EntranceAnimation?,
     liveState: ImmutableList<DeveloperStateLine>,
     onChange: (DeveloperOptionsEvent) -> Unit,
     onReset: () -> Unit,
@@ -186,6 +189,7 @@ internal fun DeveloperOptionsScreenContent(
                     onChange = onChange,
                     graph = graph,
                     capabilities = capabilities,
+                    ownEntrance = ownEntrance,
                     shapes = PreferenceItemDefaults.segmentedShapes(
                         index = index,
                         count = options.size,
