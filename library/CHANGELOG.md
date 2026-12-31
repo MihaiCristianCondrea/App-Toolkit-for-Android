@@ -2,7 +2,7 @@
 
 ---
 
-# Unreleased
+# December 31, 2026
 
 **Version:** `3.0.0-rc6`
 
@@ -43,6 +43,7 @@
 
 - The content of a `StatusPage` is at most 420 dp wide and stays in the middle of a wide window.
 - The arrow of an advertising consent choice turns, as the one of a question in Help does, instead of changing at once.
+- The Baseline Profiles of the library modules are recorded again and cover the new parts, so they run compiled from the first start.
 
 ### Fixed
 
