@@ -90,6 +90,11 @@ internal fun MacrobenchmarkScope.openTab(tabIndex: Int, workspaceTag: String) {
 internal fun MacrobenchmarkScope.openAndCloseTool(workspaceTag: String, toolId: String) {
     openTool(workspaceTag = workspaceTag, toolId = toolId)
     device.waitForIdle()
+    closeTool(toolId = toolId)
+}
+
+/** Closes the open sheet of [toolId] with its close control. */
+internal fun MacrobenchmarkScope.closeTool(toolId: String) {
     checkNotNull(device.findObject(CloseSheet)) { "The tool sheet close control disappeared." }.click()
     check(device.wait(Until.gone(CloseSheet), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "The $toolId sheet did not close."

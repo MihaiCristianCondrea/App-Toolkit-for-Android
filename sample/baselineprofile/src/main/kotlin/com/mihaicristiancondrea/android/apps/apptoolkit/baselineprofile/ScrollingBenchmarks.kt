@@ -83,6 +83,7 @@ class ScrollingBenchmarks {
     ) {
         openTool(workspaceTag = AppJourneyConstants.WORKSPACE_QUICK_TOOLS, toolId = AppJourneyConstants.TOOL_BUBBLE_LEVEL)
         SystemClock.sleep(AppJourneyConstants.LIVE_TOOL_WATCH_MS)
+        closeTool(toolId = AppJourneyConstants.TOOL_BUBBLE_LEVEL)
     }
 
     private fun navigationAndSheets(compilation: CompilationMode) = rule.measureRepeated(
