@@ -49,6 +49,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.stillWhileScrolling
 
 /**
  * The Material Colors tool's body: the app's colour scheme, then Android's system palettes where
@@ -98,7 +99,9 @@ internal fun MaterialColorsToolContent(
 
     LazyColumn(
         state = listState,
-        modifier = modifier.testTag("material_colors_list"),
+        modifier = modifier
+            .stillWhileScrolling()
+            .testTag("material_colors_list"),
         contentPadding = PaddingValues(
             start = contentPadding.calculateStartPadding(layoutDirection),
             top = contentPadding.calculateTopPadding(),

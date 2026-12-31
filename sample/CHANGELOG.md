@@ -26,6 +26,7 @@
 - An open tool stays open, and a page keeps its place, when you turn the phone or unfold it.
 - The back gesture on a wide screen no longer covers the side navigation or turns part of the screen black.
 - The bottom bar no longer has a pale strip under it when you use the back, home and recents buttons.
+- Colours that you scroll to in Material Colors no longer play the opening animation.
 - Long dialog titles are centred under their icon.
 - The app no longer closes when Android restarts its system bar while it loads a Quick Settings tile.
 - The app no longer closes when snow or rain starts on a phone with animations turned off, slowed down or sped up.
